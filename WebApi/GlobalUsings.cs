@@ -1,0 +1,16 @@
+﻿global using WebApi.Domain.Models.Common;
+global using Microsoft.EntityFrameworkCore;
+global using WebApi.Domain.Models;
+global using Microsoft.IdentityModel.JsonWebTokens;
+global using System.Security.Claims;
+global using System.Text;
+global using Microsoft.IdentityModel.Tokens;
+global using WebApi.Infrastructure.Providers.JWT;
+global using WebApi.Infrastructure;
+global using WebApi;
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using Carter;
+global using MediatR;
+global using WebApi.Application.CQRS.Users.DTOs;
+global using WebApi.Persistence.Data;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
