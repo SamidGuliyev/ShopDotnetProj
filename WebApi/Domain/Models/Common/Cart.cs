@@ -2,7 +2,7 @@
 
 public sealed class Cart : Entity<Guid>
 {
-        public Guid UserId { get; set; }
-        public User User { get; set; } = default!;
-        public List<CartItem> CartItems { get; set; } = [];
+    public Guid UserId { get; set; }
+    public User User { get; set; } = default!;
+    public List<CartItem> CartItems { get; set; } = [];
 }

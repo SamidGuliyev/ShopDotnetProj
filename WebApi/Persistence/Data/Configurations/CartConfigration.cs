@@ -1,5 +1,4 @@
-﻿
-namespace WebApi.Persistence.Data.Configurations;
+﻿namespace WebApi.Persistence.Data.Configurations;
 
 public sealed class CartConfigration : IEntityTypeConfiguration<Cart>
 {
@@ -11,6 +10,5 @@ public sealed class CartConfigration : IEntityTypeConfiguration<Cart>
             .WithMany(u => u.Cart)
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
-        
     }
 }

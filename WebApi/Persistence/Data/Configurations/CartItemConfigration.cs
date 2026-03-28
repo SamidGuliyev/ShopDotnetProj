@@ -1,5 +1,4 @@
-﻿
-namespace WebApi.Persistence.Data.Configurations;
+﻿namespace WebApi.Persistence.Data.Configurations;
 
 public sealed class CartItemConfigration : IEntityTypeConfiguration<CartItem>
 {

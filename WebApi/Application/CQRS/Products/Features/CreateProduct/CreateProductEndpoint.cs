@@ -1,5 +1,4 @@
-﻿
-using WebApi.Application.CQRS.Products.DTOs;
+﻿using WebApi.Application.CQRS.Products.DTOs;
 
 namespace WebApi.Application.CQRS.Products.Features.CreateProduct;
 

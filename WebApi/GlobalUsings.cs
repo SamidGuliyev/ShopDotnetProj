@@ -14,3 +14,4 @@ global using MediatR;
 global using WebApi.Application.CQRS.Users.DTOs;
 global using WebApi.Persistence.Data;
 global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using WebApi.Application.CQRS.Carts.DTO;
