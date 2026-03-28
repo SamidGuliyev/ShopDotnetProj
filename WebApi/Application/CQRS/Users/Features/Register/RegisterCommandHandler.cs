@@ -8,8 +8,8 @@ public sealed class RegisterCommandHandler(AppDbContext db) : IRequestHandler<Re
 {
     public async Task Handle(RegisterCommandRequest request, CancellationToken cancellationToken)
     {
-        RegisterDto dto = request.dto;
-        var isUser = await db.Users.Where(u => u.Email == dto.Email).AnyAsync();
+        var dto = request.dto;
+        var isUser = await db.Users.Where(u => u.Email == dto.Email).AnyAsync(cancellationToken);
         if (isUser) throw new Exception("This email is already exist");
 
         if(dto.Password == dto.RePassword)
@@ -22,19 +22,22 @@ public sealed class RegisterCommandHandler(AppDbContext db) : IRequestHandler<Re
                     Email = dto.Email,
                     FirstName = dto.FirstName,
                     LastName = dto.LastName,
-                    PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
+                    PasswordHash = BCrypt.Net.BCrypt.EnhancedHashPassword(dto.Password),
                     CreatedAt = DateTime.UtcNow,
                     IsDeleted = false,
-                    Role = dto.Role
+                    Role = UserRole.SuperAdmin
                 });
 
-                await db.SaveChangesAsync();
+                await db.SaveChangesAsync(cancellationToken);
             }
             catch (Exception ex)
             {
                 throw new InvalidOperationException(ex.ToString());
             }
         }
-        throw new NotImplementedException();
+        else
+        {
+            throw new NotImplementedException();
+        }
     }
 }

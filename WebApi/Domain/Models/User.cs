@@ -12,6 +12,7 @@ public sealed class User : Entity<Guid>, IAuditable, ISoftDeletable
     public DateTime? LastModified { get; set; }
     public bool IsDeleted { get; set; }
     public DateTime? DeletedAt { get; set; }
+    public List<Cart> Cart { get; set; } = [];
 }
 
 public enum UserRole : byte
